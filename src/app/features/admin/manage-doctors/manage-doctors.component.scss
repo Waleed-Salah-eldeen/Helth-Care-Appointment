@@ -1,0 +1,16 @@
+.section-title {
+  font-size: 1rem; font-weight: 600; color: var(--text-dark);
+  display: flex; align-items: center; gap: 8px; margin: 0;
+  i { color: var(--primary-dark); }
+}
+.doctor-cell {
+  display: flex; align-items: center; gap: 10px;
+}
+.doc-icon {
+  width: 36px; height: 36px; background: #ede9fe; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #6d28d9; font-size: 0.9rem; flex-shrink: 0;
+}
+.action-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+.form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px; }
+.stars { color: #f59e0b; }

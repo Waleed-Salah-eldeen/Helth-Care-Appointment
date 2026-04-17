@@ -1,0 +1,125 @@
+<div class="page-wrapper">
+  <div class="container" style="max-width:900px">
+    <div class="mb-4">
+      <a routerLink="/doctor/appointments" class="btn btn-secondary btn-sm">
+        <i class="fas fa-arrow-left"></i> Back to Appointments
+      </a>
+    </div>
+
+    @if (loading) {
+      <app-loading-spinner message="Loading patient history..."></app-loading-spinner>
+    } @else {
+      
+      @if (patient) {
+        <div class="card mb-4">
+          <div class="card-body">
+            <div class="patient-header">
+              <div class="patient-avatar"><i class="fas fa-user-circle"></i></div>
+              <div>
+                <h2 class="patient-name">{{ patient.name }}</h2>
+                <p class="text-muted">{{ patient.email }} · {{ patient.phone }}</p>
+                <span class="badge badge-patient">Patient</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+
+      
+      <div class="tabs mb-4">
+        <button class="tab-btn" [class.active]="activeTab === 'appointments'" (click)="activeTab = 'appointments'">
+          <i class="fas fa-calendar"></i> Appointments ({{ appointments.length }})
+        </button>
+        <button class="tab-btn" [class.active]="activeTab === 'records'" (click)="activeTab = 'records'">
+          <i class="fas fa-file-medical"></i> Medical Records ({{ records.length }})
+        </button>
+        <button class="tab-btn" [class.active]="activeTab === 'prescriptions'" (click)="activeTab = 'prescriptions'">
+          <i class="fas fa-prescription"></i> Prescriptions ({{ prescriptions.length }})
+        </button>
+      </div>
+
+     
+      @if (activeTab === 'appointments') {
+        @if (appointments.length === 0) {
+          <div class="empty-state card"><div class="card-body">
+            <div class="empty-icon"><i class="fas fa-calendar"></i></div>
+            <h3>No appointments found</h3>
+          </div></div>
+        } @else {
+          <div class="table-wrapper">
+            <table>
+              <thead><tr><th>Date</th><th>Time Slot</th><th>Notes</th><th>Status</th></tr></thead>
+              <tbody>
+                @for (a of appointments; track a.id) {
+                  <tr>
+                    <td>{{ a.date | dateFormat }}</td>
+                    <td>{{ a.timeSlot }}</td>
+                    <td class="text-muted">{{ a.notes || '—' }}</td>
+                    <td><span [class]="a.status | statusBadge">{{ a.status }}</span></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      }
+
+      
+      @if (activeTab === 'records') {
+        @if (records.length === 0) {
+          <div class="empty-state card"><div class="card-body">
+            <div class="empty-icon"><i class="fas fa-file-medical"></i></div>
+            <h3>No medical records</h3>
+          </div></div>
+        } @else {
+          @for (rec of records; track rec.id) {
+            <div class="card mb-3">
+              <div class="card-body">
+                <div class="d-flex justify-between align-center mb-2">
+                  <h3 class="diagnosis">{{ rec.diagnosis }}</h3>
+                  <span class="text-muted fs-sm">{{ rec.date | dateFormat:'long' }}</span>
+                </div>
+                <p class="text-muted">{{ rec.notes }}</p>
+              </div>
+            </div>
+          }
+        }
+      }
+
+      
+      @if (activeTab === 'prescriptions') {
+        @if (prescriptions.length === 0) {
+          <div class="empty-state card"><div class="card-body">
+            <div class="empty-icon"><i class="fas fa-prescription"></i></div>
+            <h3>No prescriptions found</h3>
+          </div></div>
+        } @else {
+          @for (presc of prescriptions; track presc.id) {
+            <div class="card mb-3">
+              <div class="card-header">
+                <h3 style="margin:0; font-size:1rem; color:var(--text-dark)">{{ presc.diagnosis }}</h3>
+                <span class="text-muted fs-sm">{{ presc.createdAt | dateFormat }}</span>
+              </div>
+              <div class="card-body">
+                <div class="medications-list">
+                  @for (med of presc.medications; track med.name) {
+                    <div class="med-item">
+                      <i class="fas fa-pills" style="color:var(--primary)"></i>
+                      <div>
+                        <strong>{{ med.name }}</strong> — {{ med.dosage }}
+                        <p class="text-muted fs-xs">{{ med.frequency }} for {{ med.duration }}</p>
+                      </div>
+                    </div>
+                  }
+                </div>
+                @if (presc.notes) {
+                  <p class="text-muted fs-sm mt-3"><i class="fas fa-info-circle"></i> {{ presc.notes }}</p>
+                }
+              </div>
+            </div>
+          }
+        }
+      }
+    }
+  </div>
+</div>

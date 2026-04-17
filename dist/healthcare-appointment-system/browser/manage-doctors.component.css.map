@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/features/admin/manage-doctors/manage-doctors.component.scss"],
+  "sourcesContent": [".section-title {\n  font-size: 1rem; font-weight: 600; color: var(--text-dark);\n  display: flex; align-items: center; gap: 8px; margin: 0;\n  i { color: var(--primary-dark); }\n}\n.doctor-cell {\n  display: flex; align-items: center; gap: 10px;\n}\n.doc-icon {\n  width: 36px; height: 36px; background: #ede9fe; border-radius: 50%;\n  display: flex; align-items: center; justify-content: center;\n  color: #6d28d9; font-size: 0.9rem; flex-shrink: 0;\n}\n.action-buttons { display: flex; gap: 6px; flex-wrap: wrap; }\n.form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px; }\n.stars { color: #f59e0b; }\n"],
+  "mappings": ";AAAA,CAAA;AACE,aAAA;AAAiB,eAAA;AAAkB,SAAA,IAAA;AACnC,WAAA;AAAe,eAAA;AAAqB,OAAA;AAAU,UAAA;;AAC9C,CAHF,cAGE;AAAI,SAAA,IAAA;;AAEN,CAAA;AACE,WAAA;AAAe,eAAA;AAAqB,OAAA;;AAEtC,CAAA;AACE,SAAA;AAAa,UAAA;AAAc,cAAA;AAAqB,iBAAA;AAChD,WAAA;AAAe,eAAA;AAAqB,mBAAA;AACpC,SAAA;AAAgB,aAAA;AAAmB,eAAA;;AAErC,CAAA;AAAkB,WAAA;AAAe,OAAA;AAAU,aAAA;;AAC3C,CAAA;AAAgB,WAAA;AAAe,mBAAA;AAA2B,OAAA;AAAW,cAAA;;AACrE,CAAA;AAAS,SAAA;;",
+  "names": []
+}

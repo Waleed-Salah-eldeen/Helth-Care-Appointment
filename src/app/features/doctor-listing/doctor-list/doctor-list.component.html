@@ -1,0 +1,102 @@
+<div class="page-wrapper">
+  <div class="container">
+    <!-- Header -->
+    <div class="page-header">
+      <h1><i class="fas fa-user-md" style="color:var(--primary)"></i> Find a Doctor</h1>
+      <p>Browse our qualified medical professionals and book your appointment</p>
+    </div>
+
+   
+    <div class="filters-bar card card-body mb-4">
+      <div class="filters-row">
+        <div class="search-bar" style="flex:1">
+          <i class="fas fa-search"></i>
+          <input type="text" class="form-control" [(ngModel)]="searchText"
+            (ngModelChange)="applyFilter()" placeholder="Search by name or specialization...">
+        </div>
+        <div class="filter-select">
+          <select class="form-control" [(ngModel)]="selectedSpec" (ngModelChange)="applyFilter()">
+            <option value="">All Specializations</option>
+            @for (spec of specializations; track spec) {
+              <option [value]="spec">{{ spec }}</option>
+            }
+          </select>
+        </div>
+        @if (searchText || selectedSpec) {
+          <button class="btn btn-secondary btn-sm" (click)="clearFilters()">
+            <i class="fas fa-times"></i> Clear
+          </button>
+        }
+      </div>
+      <div class="results-count">
+        <span>Showing <strong>{{ filtered.length }}</strong> doctor{{ filtered.length !== 1 ? 's' : '' }}</span>
+      </div>
+    </div>
+
+    
+    @if (loading) {
+      <app-loading-spinner message="Loading doctors..."></app-loading-spinner>
+    }
+
+    
+    @if (!loading) {
+      @if (filtered.length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon"><i class="fas fa-user-md"></i></div>
+          <h3>No doctors found</h3>
+          <p>Try adjusting your search or filter criteria.</p>
+          <button class="btn btn-outline-primary mt-4" (click)="clearFilters()">Clear Filters</button>
+        </div>
+      } @else {
+        <div class="doctors-grid">
+          @for (doctor of filtered; track doctor.id) {
+            <div class="doctor-card card">
+              <div class="doctor-card-body">
+                <div class="doctor-top">
+                  <div class="doc-avatar">
+                    <i class="fas fa-user-md"></i>
+                  </div>
+                  <div class="doc-info">
+                    <h3 class="doc-name">{{ doctor.name }}</h3>
+                    <span class="doc-spec">{{ doctor.specialization }}</span>
+                    <div class="doc-rating">
+                      @for (filled of getStars(doctor.rating); track $index) {
+                        <i [class]="filled ? 'fas fa-star' : 'far fa-star'" class="star"></i>
+                      }
+                      <span class="rating-val">{{ doctor.rating }}</span>
+                      <span class="review-count">({{ doctor.reviewCount }} reviews)</span>
+                    </div>
+                  </div>
+                </div>
+
+                @if (doctor.bio) {
+                  <p class="doc-bio">{{ doctor.bio }}</p>
+                }
+
+                <div class="doc-meta">
+                  <div class="meta-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>{{ doctor.experience }} yrs experience</span>
+                  </div>
+                  <div class="meta-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>{{ doctor.availableSlots?.length || 0 }} slots available</span>
+                  </div>
+                </div>
+
+                <div class="doc-actions">
+                  <a [routerLink]="['/doctors', doctor.id]" class="btn btn-primary btn-sm" style="flex:1; justify-content:center">
+                    <i class="fas fa-calendar-check"></i> Book Appointment
+                  </a>
+                  <a [routerLink]="['/doctors', doctor.id]" class="btn btn-outline-primary btn-sm">
+                    <i class="fas fa-eye"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    }
+  </div>
+</div>

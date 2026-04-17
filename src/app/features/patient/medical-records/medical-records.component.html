@@ -1,0 +1,100 @@
+<div class="page-wrapper">
+  <div class="container">
+    <div class="page-header">
+      <h1><i class="fas fa-file-medical" style="color:var(--primary)"></i> Medical Records</h1>
+      <p>View your health history and prescriptions</p>
+    </div>
+
+    <div class="tabs-bar mb-4">
+      <button class="tab-btn" [class.active]="activeTab==='records'" (click)="activeTab='records'">
+        <i class="fas fa-notes-medical"></i> Medical Records
+      </button>
+      <button class="tab-btn" [class.active]="activeTab==='prescriptions'" (click)="activeTab='prescriptions'">
+        <i class="fas fa-prescription-bottle-alt"></i> Prescriptions
+      </button>
+    </div>
+
+    @if (loading) { <app-loading-spinner></app-loading-spinner> }
+
+    @if (!loading) {
+      @if (activeTab === 'records') {
+        @if (records.length === 0) {
+          <div class="empty-state">
+            <div class="empty-icon"><i class="fas fa-folder-open"></i></div>
+            <h3>No medical records</h3>
+            <p>Your medical history will appear here after your appointments.</p>
+          </div>
+        } @else {
+          <div class="records-list">
+            @for (rec of records; track rec.id) {
+              <div class="record-card card">
+                <div class="card-body">
+                  <div class="record-header">
+                    <div class="record-icon"><i class="fas fa-file-medical-alt"></i></div>
+                    <div>
+                      <h3>{{ rec.diagnosis }}</h3>
+                      <span class="text-muted fs-sm">Dr. {{ rec.doctorName }} — {{ rec.doctorSpec }}</span>
+                    </div>
+                    <span class="record-date"><i class="fas fa-calendar"></i> {{ rec.date | dateFormat:'long' }}</span>
+                  </div>
+                  @if (rec.notes) {
+                    <div class="record-notes">
+                      <strong>Notes:</strong> {{ rec.notes }}
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+      }
+
+      @if (activeTab === 'prescriptions') {
+        @if (prescriptions.length === 0) {
+          <div class="empty-state">
+            <div class="empty-icon"><i class="fas fa-prescription"></i></div>
+            <h3>No prescriptions</h3>
+            <p>Your prescriptions will appear here after your doctor visits.</p>
+          </div>
+        } @else {
+          <div class="records-list">
+            @for (presc of prescriptions; track presc.id) {
+              <div class="record-card card">
+                <div class="card-body">
+                  <div class="record-header">
+                    <div class="record-icon" style="background:#ede9fe; color:#6d28d9"><i class="fas fa-prescription-bottle"></i></div>
+                    <div>
+                      <h3>{{ presc.diagnosis }}</h3>
+                      <span class="text-muted fs-sm">Dr. {{ presc.doctorName }}</span>
+                    </div>
+                    <span class="record-date"><i class="fas fa-calendar"></i> {{ presc.createdAt | dateFormat:'long' }}</span>
+                  </div>
+                  <div class="medications-table">
+                    <table>
+                      <thead>
+                        <tr><th>Medication</th><th>Dosage</th><th>Frequency</th><th>Duration</th></tr>
+                      </thead>
+                      <tbody>
+                        @for (med of presc.medications; track med.name) {
+                          <tr>
+                            <td><strong>{{ med.name }}</strong></td>
+                            <td>{{ med.dosage }}</td>
+                            <td>{{ med.frequency }}</td>
+                            <td>{{ med.duration }}</td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                  @if (presc.notes) {
+                    <div class="record-notes"><strong>Notes:</strong> {{ presc.notes }}</div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+      }
+    }
+  </div>
+</div>

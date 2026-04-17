@@ -1,0 +1,113 @@
+<div class="page-wrapper">
+  <div class="container">
+    <div class="page-header">
+      <h1><i class="fas fa-calendar-alt"></i> All Appointments</h1>
+      <p>View and manage all system appointments</p>
+    </div>
+
+    @if (success) { <div class="alert alert-success"><i class="fas fa-check-circle"></i> {{ success }}</div> }
+
+    
+    <div class="card mb-4">
+      <div class="card-body">
+        <div class="filters-row">
+          <div class="filter-group" style="flex:2">
+            <label class="form-label">Search</label>
+            <div class="search-bar">
+              <i class="fas fa-search"></i>
+              <input type="text" class="form-control" [(ngModel)]="searchText"
+                (input)="applyFilter()" placeholder="Search by patient or doctor name...">
+            </div>
+          </div>
+          <div class="filter-group">
+            <label class="form-label">Status</label>
+            <select class="form-control" [(ngModel)]="filterStatus" (change)="applyFilter()">
+              <option value="all">All</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="form-label">Date</label>
+            <input type="date" class="form-control" [(ngModel)]="filterDate" (change)="applyFilter()">
+          </div>
+          <button class="btn btn-secondary" (click)="clearFilters()" style="align-self:flex-end">
+            <i class="fas fa-times"></i> Clear
+          </button>
+        </div>
+      </div>
+    </div>
+
+    @if (loading) {
+      <app-loading-spinner message="Loading appointments..."></app-loading-spinner>
+    } @else {
+      <div class="results-info mb-2">
+        Showing <strong>{{ filtered.length }}</strong> of <strong>{{ appointments.length }}</strong> appointments
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Specialization</th>
+              <th>Date</th>
+              <th>Time Slot</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @if (filtered.length === 0) {
+              <tr><td colspan="7">
+                <div class="empty-state">
+                  <div class="empty-icon"><i class="fas fa-calendar-times"></i></div>
+                  <h3>No appointments found</h3>
+                  <p>Try adjusting your filters</p>
+                </div>
+              </td></tr>
+            }
+            @for (appt of filtered; track appt.id) {
+              <tr>
+                <td>
+                  <div class="name-cell">
+                    <div class="name-icon patient"><i class="fas fa-user"></i></div>
+                    {{ appt.patientName }}
+                  </div>
+                </td>
+                <td>
+                  <div class="name-cell">
+                    <div class="name-icon doctor"><i class="fas fa-user-md"></i></div>
+                    {{ appt.doctorName }}
+                  </div>
+                </td>
+                <td><span class="badge badge-doctor">{{ appt.doctorSpec }}</span></td>
+                <td>{{ appt.date | dateFormat }}</td>
+                <td>
+                  <span class="time-chip"><i class="fas fa-clock"></i> {{ appt.timeSlot }}</span>
+                </td>
+                <td><span [class]="appt.status | statusBadge">{{ appt.status }}</span></td>
+                <td>
+                  <button class="btn btn-outline-danger btn-sm" (click)="confirmDelete(appt.id)">
+                    <i class="fas fa-trash"></i> Delete
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>
+
+<app-confirm-dialog
+  [visible]="showConfirm"
+  title="Delete Appointment"
+  message="Are you sure you want to permanently delete this appointment?"
+  confirmText="Yes, Delete"
+  (confirmed)="onDeleteConfirmed()"
+  (cancelled)="showConfirm = false">
+</app-confirm-dialog>

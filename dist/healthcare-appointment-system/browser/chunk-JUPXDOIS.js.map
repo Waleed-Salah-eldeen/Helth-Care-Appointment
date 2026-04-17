@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/shared/pipes/search.pipe.ts"],
+  "sourcesContent": ["import { Pipe, PipeTransform } from '@angular/core';\n\n@Pipe({ name: 'search', standalone: true })\nexport class SearchPipe implements PipeTransform {\n  transform(items: any[], searchText: string, fields: string[]): any[] {\n    if (!items || !searchText || !fields.length) return items;\n    const lower = searchText.toLowerCase();\n    return items.filter(item =>\n      fields.some(field => {\n        const val = item[field];\n        return val && String(val).toLowerCase().includes(lower);\n      })\n    );\n  }\n}\n"],
+  "mappings": ";;;;;;;AAGM,IAAO,cAAP,MAAO,YAAU;EACrB,UAAU,OAAc,YAAoB,QAAgB;AAC1D,QAAI,CAAC,SAAS,CAAC,cAAc,CAAC,OAAO;AAAQ,aAAO;AACpD,UAAM,QAAQ,WAAW,YAAW;AACpC,WAAO,MAAM,OAAO,UAClB,OAAO,KAAK,WAAQ;AAClB,YAAM,MAAM,KAAK,KAAK;AACtB,aAAO,OAAO,OAAO,GAAG,EAAE,YAAW,EAAG,SAAS,KAAK;IACxD,CAAC,CAAC;EAEN;;;mCAVW,aAAU;AAAA;wFAAV,aAAU,MAAA,KAAA,CAAA;AAAjB,IAAO,aAAP;;sEAAO,YAAU,CAAA;UADtB;WAAK,EAAE,MAAM,UAAU,YAAY,KAAI,CAAE;;;",
+  "names": []
+}

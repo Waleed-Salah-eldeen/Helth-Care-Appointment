@@ -1,0 +1,137 @@
+<div class="page-wrapper">
+  <div class="container" style="max-width:800px">
+    <div class="page-header">
+      <h1><i class="fas fa-user-md"></i> Edit Doctor Profile</h1>
+      <p>Update your professional information and availability</p>
+    </div>
+
+    @if (success) {
+      <div class="alert alert-success"><i class="fas fa-check-circle"></i> {{ success }}</div>
+    }
+    @if (error) {
+      <div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i> {{ error }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+     
+      <div class="card mb-4">
+        <div class="card-header">
+          <h2 class="section-title"><i class="fas fa-user"></i> Personal Information</h2>
+        </div>
+        <div class="card-body">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" formControlName="name"
+                [class.is-invalid]="f['name'].invalid && f['name'].touched">
+              @if (f['name'].invalid && f['name'].touched) {
+                <div class="invalid-feedback">Name must be at least 3 characters.</div>
+              }
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" formControlName="phone"
+                [class.is-invalid]="f['phone'].invalid && f['phone'].touched">
+              @if (f['phone'].invalid && f['phone'].touched) {
+                <div class="invalid-feedback">Phone is required.</div>
+              }
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control" formControlName="email"
+              [class.is-invalid]="f['email'].invalid && f['email'].touched">
+            @if (f['email'].invalid && f['email'].touched) {
+              <div class="invalid-feedback">Valid email is required.</div>
+            }
+          </div>
+          <div class="form-group">
+            <label class="form-label">New Password <span class="text-muted fs-sm">(leave blank to keep current)</span></label>
+            <input type="password" class="form-control" formControlName="password" placeholder="New password">
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="card mb-4">
+        <div class="card-header">
+          <h2 class="section-title"><i class="fas fa-stethoscope"></i> Professional Information</h2>
+        </div>
+        <div class="card-body">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Specialization</label>
+              <select class="form-control" formControlName="specialization"
+                [class.is-invalid]="f['specialization'].invalid && f['specialization'].touched">
+                <option value="">Select specialization...</option>
+                @for (spec of specializations; track spec) {
+                  <option [value]="spec">{{ spec }}</option>
+                }
+              </select>
+              @if (f['specialization'].invalid && f['specialization'].touched) {
+                <div class="invalid-feedback">Specialization is required.</div>
+              }
+            </div>
+            <div class="form-group">
+              <label class="form-label">Years of Experience</label>
+              <input type="number" class="form-control" formControlName="experience" min="0"
+                [class.is-invalid]="f['experience'].invalid && f['experience'].touched">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bio / Professional Summary</label>
+            <textarea class="form-control" formControlName="bio" rows="4"
+              placeholder="Describe your expertise and experience..."
+              [class.is-invalid]="f['bio'].invalid && f['bio'].touched"></textarea>
+            @if (f['bio'].invalid && f['bio'].touched) {
+              <div class="invalid-feedback">Bio is required.</div>
+            }
+          </div>
+        </div>
+      </div>
+
+     
+      <div class="card mb-4">
+        <div class="card-header">
+          <h2 class="section-title"><i class="fas fa-clock"></i> Availability Schedule</h2>
+          <button type="button" class="btn btn-outline-primary btn-sm" (click)="addSlot()">
+            <i class="fas fa-plus"></i> Add Slot
+          </button>
+        </div>
+        <div class="card-body">
+          <div formArrayName="availableSlots">
+            @for (slot of slotsArray.controls; track $index; let i = $index) {
+              <div [formGroupName]="i" class="slot-row">
+                <select class="form-control" formControlName="day">
+                  @for (day of days; track day) {
+                    <option [value]="day">{{ day }}</option>
+                  }
+                </select>
+                <input type="time" class="form-control" formControlName="startTime">
+                <span class="slot-sep">to</span>
+                <input type="time" class="form-control" formControlName="endTime">
+                <div class="slot-booked">
+                  <input type="checkbox" formControlName="isBooked" id="booked_{{i}}">
+                  <label [for]="'booked_' + i" class="fs-sm">Booked</label>
+                </div>
+                <button type="button" class="btn btn-outline-danger btn-sm" (click)="removeSlot(i)">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            }
+            @if (slotsArray.length === 0) {
+              <p class="text-muted fs-sm">No slots added yet. Click "Add Slot" to add your availability.</p>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-lg" [disabled]="loading">
+          @if (loading) { <i class="fas fa-spinner fa-spin"></i> Saving... }
+          @else { <i class="fas fa-save"></i> Save Changes }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

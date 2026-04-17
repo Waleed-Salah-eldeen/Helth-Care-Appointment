@@ -1,0 +1,27 @@
+.section-title {
+  font-size: 1rem; font-weight: 600; color: var(--text-dark);
+  display: flex; align-items: center; gap: 8px; margin: 0;
+  i { color: var(--primary-dark); }
+}
+
+.slot-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px; background: var(--bg); border-radius: var(--radius);
+  margin-bottom: 10px; flex-wrap: wrap;
+
+  select, input[type="time"] { flex: 1; min-width: 120px; }
+}
+
+.slot-sep {
+  font-size: 0.82rem; color: var(--text-muted); white-space: nowrap;
+}
+
+.slot-booked {
+  display: flex; align-items: center; gap: 6px;
+  input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+  label { cursor: pointer; color: var(--text-light); }
+}
+
+.form-actions {
+  display: flex; justify-content: flex-end;
+}

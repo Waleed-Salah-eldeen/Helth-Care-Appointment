@@ -1,0 +1,76 @@
+<div class="page-wrapper">
+  <div class="container" style="max-width:700px">
+    <div class="page-header">
+      <h1><i class="fas fa-user-edit"></i> Edit Profile</h1>
+      <p>Update your personal information</p>
+    </div>
+
+    @if (success) {
+      <div class="alert alert-success"><i class="fas fa-check-circle"></i> {{ success }}</div>
+    }
+    @if (error) {
+      <div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i> {{ error }}</div>
+    }
+
+    <div class="card">
+      <div class="card-body">
+        <!-- Avatar -->
+        <div class="profile-avatar-section">
+          <div class="profile-avatar">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <div>
+            <h2 class="profile-name">{{ user.name }}</h2>
+            <span class="badge badge-patient">Patient</span>
+            <p class="text-muted fs-sm mt-1">Member since {{ user.createdAt }}</p>
+          </div>
+        </div>
+
+        <hr style="border-color: var(--border); margin: 24px 0;">
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" formControlName="name"
+                [class.is-invalid]="f['name'].invalid && f['name'].touched">
+              @if (f['name'].invalid && f['name'].touched) {
+                <div class="invalid-feedback">Name must be at least 3 characters.</div>
+              }
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" formControlName="phone"
+                [class.is-invalid]="f['phone'].invalid && f['phone'].touched">
+              @if (f['phone'].invalid && f['phone'].touched) {
+                <div class="invalid-feedback">Phone is required.</div>
+              }
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-control" formControlName="email"
+              [class.is-invalid]="f['email'].invalid && f['email'].touched">
+            @if (f['email'].invalid && f['email'].touched) {
+              <div class="invalid-feedback">Valid email is required.</div>
+            }
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">New Password <span class="text-muted fs-sm">(leave blank to keep current)</span></label>
+            <input type="password" class="form-control" formControlName="password"
+              placeholder="Enter new password">
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" [disabled]="loading">
+              @if (loading) { <i class="fas fa-spinner fa-spin"></i> Saving... }
+              @else { <i class="fas fa-save"></i> Save Changes }
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

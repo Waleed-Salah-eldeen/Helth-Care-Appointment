@@ -1,0 +1,148 @@
+<div class="page-wrapper">
+  <div class="container">
+    <div class="page-header d-flex justify-between align-center">
+      <div>
+        <h1><i class="fas fa-prescription"></i> Prescriptions</h1>
+        <p>Create and manage patient prescriptions</p>
+      </div>
+      <button class="btn btn-primary" (click)="showForm = !showForm">
+        <i [class]="showForm ? 'fas fa-times' : 'fas fa-plus'"></i>
+        {{ showForm ? 'Cancel' : 'New Prescription' }}
+      </button>
+    </div>
+
+    @if (success) {
+      <div class="alert alert-success"><i class="fas fa-check-circle"></i> {{ success }}</div>
+    }
+    @if (error) {
+      <div class="alert alert-danger"><i class="fas fa-exclamation-circle"></i> {{ error }}</div>
+    }
+
+   
+    @if (showForm) {
+      <div class="card mb-4">
+        <div class="card-header">
+          <h2 class="section-title"><i class="fas fa-file-medical-alt"></i> New Prescription</h2>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="form" (ngSubmit)="onSubmit()">
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Appointment <span class="text-danger">*</span></label>
+                <select class="form-control" formControlName="appointmentId" (change)="onAppointmentSelect()"
+                  [class.is-invalid]="form.get('appointmentId')?.invalid && form.get('appointmentId')?.touched">
+                  <option value="">Select appointment...</option>
+                  @for (appt of completedAppointments; track appt.id) {
+                    <option [value]="appt.id">{{ appt.patientName }} — {{ appt.date }} {{ appt.timeSlot }}</option>
+                  }
+                </select>
+                @if (form.get('appointmentId')?.invalid && form.get('appointmentId')?.touched) {
+                  <div class="invalid-feedback">Please select an appointment.</div>
+                }
+              </div>
+              <div class="form-group">
+                <label class="form-label">Diagnosis <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" formControlName="diagnosis"
+                  placeholder="e.g., Mild hypertension"
+                  [class.is-invalid]="form.get('diagnosis')?.invalid && form.get('diagnosis')?.touched">
+                @if (form.get('diagnosis')?.invalid && form.get('diagnosis')?.touched) {
+                  <div class="invalid-feedback">Diagnosis is required.</div>
+                }
+              </div>
+            </div>
+
+            
+            <div class="medications-section">
+              <div class="medications-header">
+                <label class="form-label" style="margin:0">Medications</label>
+                <button type="button" class="btn btn-outline-primary btn-sm" (click)="addMedication()">
+                  <i class="fas fa-plus"></i> Add Medication
+                </button>
+              </div>
+
+              <div formArrayName="medications">
+                @for (med of medications.controls; track $index; let i = $index) {
+                  <div [formGroupName]="i" class="med-row">
+                    <div class="med-num">{{ i + 1 }}</div>
+                    <div class="med-fields">
+                      <input type="text" class="form-control" formControlName="name" placeholder="Medication name"
+                        [class.is-invalid]="med.get('name')?.invalid && med.get('name')?.touched">
+                      <input type="text" class="form-control" formControlName="dosage" placeholder="Dosage (e.g., 100mg)"
+                        [class.is-invalid]="med.get('dosage')?.invalid && med.get('dosage')?.touched">
+                      <input type="text" class="form-control" formControlName="frequency" placeholder="Frequency"
+                        [class.is-invalid]="med.get('frequency')?.invalid && med.get('frequency')?.touched">
+                      <input type="text" class="form-control" formControlName="duration" placeholder="Duration"
+                        [class.is-invalid]="med.get('duration')?.invalid && med.get('duration')?.touched">
+                    </div>
+                    @if (medications.length > 1) {
+                      <button type="button" class="btn btn-outline-danger btn-sm" (click)="removeMedication(i)">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Additional Notes</label>
+              <textarea class="form-control" formControlName="notes" rows="3"
+                placeholder="Any additional instructions..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" (click)="showForm = false">Cancel</button>
+              <button type="submit" class="btn btn-primary" [disabled]="saving">
+                @if (saving) { <i class="fas fa-spinner fa-spin"></i> Saving... }
+                @else { <i class="fas fa-save"></i> Create Prescription }
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    }
+
+    
+    @if (loading) {
+      <app-loading-spinner message="Loading prescriptions..."></app-loading-spinner>
+    } @else if (prescriptions.length === 0) {
+      <div class="card">
+        <div class="card-body">
+          <div class="empty-state">
+            <div class="empty-icon"><i class="fas fa-prescription-bottle"></i></div>
+            <h3>No prescriptions yet</h3>
+            <p>Create your first prescription using the button above.</p>
+          </div>
+        </div>
+      </div>
+    } @else {
+      <div class="prescriptions-grid">
+        @for (presc of prescriptions; track presc.id) {
+          <div class="card presc-card">
+            <div class="card-header">
+              <div>
+                <h3 class="presc-patient">{{ presc.patientName }}</h3>
+                <p class="presc-diagnosis">{{ presc.diagnosis }}</p>
+              </div>
+              <span class="text-muted fs-sm">{{ presc.createdAt | dateFormat }}</span>
+            </div>
+            <div class="card-body">
+              <p class="meds-label"><i class="fas fa-pills"></i> Medications</p>
+              <div class="meds-list">
+                @for (med of presc.medications; track med.name) {
+                  <div class="med-chip">
+                    <strong>{{ med.name }}</strong>
+                    <span>{{ med.dosage }} · {{ med.frequency }} · {{ med.duration }}</span>
+                  </div>
+                }
+              </div>
+              @if (presc.notes) {
+                <p class="presc-notes"><i class="fas fa-info-circle"></i> {{ presc.notes }}</p>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

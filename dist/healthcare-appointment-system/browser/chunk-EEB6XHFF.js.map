@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/shared/pipes/status-badge.pipe.ts"],
+  "sourcesContent": ["import { Pipe, PipeTransform } from '@angular/core';\n\n@Pipe({ name: 'statusBadge', standalone: true })\nexport class StatusBadgePipe implements PipeTransform {\n  transform(status: string): string {\n    const map: Record<string, string> = {\n      pending: 'badge badge-pending',\n      confirmed: 'badge badge-confirmed',\n      completed: 'badge badge-completed',\n      cancelled: 'badge badge-cancelled',\n    };\n    return map[status] ?? 'badge';\n  }\n}\n"],
+  "mappings": ";;;;;;;AAGM,IAAO,mBAAP,MAAO,iBAAe;EAC1B,UAAU,QAAc;AACtB,UAAM,MAA8B;MAClC,SAAS;MACT,WAAW;MACX,WAAW;MACX,WAAW;;AAEb,WAAO,IAAI,MAAM,KAAK;EACxB;;;mCATW,kBAAe;AAAA;kGAAf,kBAAe,MAAA,KAAA,CAAA;AAAtB,IAAO,kBAAP;;sEAAO,iBAAe,CAAA;UAD3B;WAAK,EAAE,MAAM,eAAe,YAAY,KAAI,CAAE;;;",
+  "names": []
+}

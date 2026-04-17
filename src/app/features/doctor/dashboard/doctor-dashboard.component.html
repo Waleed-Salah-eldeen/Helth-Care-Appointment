@@ -1,0 +1,162 @@
+<div class="page-wrapper">
+  <div class="container">
+    <!-- Header -->
+    <div class="page-header d-flex justify-between align-center">
+      <div>
+        <h1>Good day, {{ user.name }} 👋</h1>
+        <p>Here's your schedule overview for today</p>
+      </div>
+      <div class="d-flex gap-2">
+        <a routerLink="/doctor/appointments" class="btn btn-outline-primary btn-sm">
+          <i class="fas fa-calendar"></i> Appointments
+        </a>
+        <a routerLink="/doctor/profile" class="btn btn-secondary btn-sm">
+          <i class="fas fa-user-edit"></i> Profile
+        </a>
+      </div>
+    </div>
+
+    @if (loading) {
+      <app-loading-spinner message="Loading dashboard..."></app-loading-spinner>
+    } @else {
+     
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#d1fae5; color:#065f46;">
+            <i class="fas fa-calendar-day"></i>
+          </div>
+          <div class="stat-info">
+            <div class="stat-value">{{ stats.today }}</div>
+            <div class="stat-label">Today's Appointments</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#fef3c7; color:#92400e;">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stat-info">
+            <div class="stat-value">{{ stats.pending }}</div>
+            <div class="stat-label">Pending Requests</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#dbeafe; color:#1e40af;">
+            <i class="fas fa-check-double"></i>
+          </div>
+          <div class="stat-info">
+            <div class="stat-value">{{ stats.completed }}</div>
+            <div class="stat-label">Completed</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#ede9fe; color:#6d28d9;">
+            <i class="fas fa-calendar-alt"></i>
+          </div>
+          <div class="stat-info">
+            <div class="stat-value">{{ stats.total }}</div>
+            <div class="stat-label">Total Appointments</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+       
+        <div class="card">
+          <div class="card-header">
+            <h2 class="section-title"><i class="fas fa-calendar-day"></i> Today's Schedule</h2>
+            <span class="badge badge-primary">{{ today | dateFormat:'long' }}</span>
+          </div>
+          <div class="card-body" style="padding:0">
+            @if (todayAppointments.length === 0) {
+              <div class="empty-state">
+                <div class="empty-icon"><i class="fas fa-calendar-check"></i></div>
+                <h3>No appointments today</h3>
+                <p>Enjoy your free day!</p>
+              </div>
+            } @else {
+              @for (appt of todayAppointments; track appt.id) {
+                <div class="appt-row">
+                  <div class="appt-time">
+                    <i class="fas fa-clock"></i> {{ appt.timeSlot }}
+                  </div>
+                  <div class="appt-info">
+                    <strong>{{ appt.patientName }}</strong>
+                    @if (appt.notes) { <p class="text-muted fs-sm">{{ appt.notes }}</p> }
+                  </div>
+                  <span [class]="appt.status | statusBadge">{{ appt.status }}</span>
+                  @if (appt.status === 'pending') {
+                    <div class="appt-actions">
+                      <button class="btn btn-success btn-sm" (click)="acceptAppointment(appt.id)">
+                        <i class="fas fa-check"></i>
+                      </button>
+                      <button class="btn btn-outline-danger btn-sm" (click)="rejectAppointment(appt.id)">
+                        <i class="fas fa-times"></i>
+                      </button>
+                    </div>
+                  }
+                </div>
+              }
+            }
+          </div>
+        </div>
+
+       
+        <div class="right-col">
+         
+          <div class="card mb-4">
+            <div class="card-header">
+              <h2 class="section-title"><i class="fas fa-bell"></i> Pending Requests</h2>
+              @if (pendingCount > 0) {
+                <span class="badge" style="background:#fef3c7; color:#92400e;">{{ pendingCount }}</span>
+              }
+            </div>
+            <div class="card-body" style="padding:0">
+              @for (appt of appointments | slice:0:5; track appt.id) {
+                @if (appt.status === 'pending') {
+                  <div class="appt-row">
+                    <div class="appt-info" style="flex:1">
+                      <strong>{{ appt.patientName || 'Patient' }}</strong>
+                      <p class="text-muted fs-sm">{{ appt.date | dateFormat }} · {{ appt.timeSlot }}</p>
+                    </div>
+                    <button class="btn btn-success btn-sm" (click)="acceptAppointment(appt.id)">Accept</button>
+                    <button class="btn btn-outline-danger btn-sm" (click)="rejectAppointment(appt.id)">Reject</button>
+                  </div>
+                }
+              }
+              @if (pendingCount === 0) {
+                <div class="empty-state" style="padding:24px">
+                  <p class="text-muted">No pending requests</p>
+                </div>
+              }
+            </div>
+          </div>
+
+         
+          <div class="card">
+            <div class="card-header">
+              <h2 class="section-title"><i class="fas fa-calendar-week"></i> Upcoming</h2>
+              <a routerLink="/doctor/appointments" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body" style="padding:0">
+              @if (upcomingAppointments.length === 0) {
+                <div class="empty-state" style="padding:24px">
+                  <p class="text-muted">No upcoming appointments</p>
+                </div>
+              } @else {
+                @for (appt of upcomingAppointments; track appt.id) {
+                  <div class="appt-row">
+                    <div class="appt-info" style="flex:1">
+                      <strong>{{ appt.patientName }}</strong>
+                      <p class="text-muted fs-sm">{{ appt.date | dateFormat }} · {{ appt.timeSlot }}</p>
+                    </div>
+                    <span [class]="appt.status | statusBadge">{{ appt.status }}</span>
+                  </div>
+                }
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

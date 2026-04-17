@@ -1,0 +1,78 @@
+<div class="page-wrapper">
+  <div class="container">
+    <div class="page-header">
+      <h1><i class="fas fa-calendar-alt" style="color:var(--primary)"></i> My Appointments</h1>
+      <p>Track and manage all your medical appointments</p>
+    </div>
+
+    @if (successMsg) {
+      <div class="alert alert-success"><i class="fas fa-check-circle"></i> {{ successMsg }}</div>
+    }
+
+    
+    <div class="tabs-bar mb-4">
+      <button class="tab-btn" [class.active]="activeTab==='upcoming'" (click)="activeTab='upcoming'">
+        <i class="fas fa-clock"></i> Upcoming
+      </button>
+      <button class="tab-btn" [class.active]="activeTab==='past'" (click)="activeTab='past'">
+        <i class="fas fa-history"></i> Past
+      </button>
+      <button class="tab-btn" [class.active]="activeTab==='all'" (click)="activeTab='all'">
+        <i class="fas fa-list"></i> All
+      </button>
+    </div>
+
+    @if (loading) { <app-loading-spinner></app-loading-spinner> }
+
+    @if (!loading) {
+      @if (filtered.length === 0) {
+        <div class="empty-state">
+          <div class="empty-icon"><i class="fas fa-calendar-times"></i></div>
+          <h3>No appointments found</h3>
+          <p>You have no {{ activeTab }} appointments.</p>
+          <a routerLink="/doctors" class="btn btn-primary mt-4">Book an Appointment</a>
+        </div>
+      } @else {
+        <div class="appointments-list">
+          @for (appt of filtered; track appt.id) {
+            <div class="appt-card card">
+              <div class="appt-card-body">
+                <div class="appt-left">
+                  <div class="appt-avatar"><i class="fas fa-user-md"></i></div>
+                  <div class="appt-details">
+                    <h3>{{ appt.doctorName }}</h3>
+                    <span class="spec-tag">{{ appt.doctorSpec }}</span>
+                    <div class="appt-meta">
+                      <span><i class="fas fa-calendar"></i> {{ appt.date | dateFormat:'long' }}</span>
+                      <span><i class="fas fa-clock"></i> {{ appt.timeSlot }}</span>
+                    </div>
+                    @if (appt.notes) {
+                      <p class="appt-notes"><i class="fas fa-sticky-note"></i> {{ appt.notes }}</p>
+                    }
+                  </div>
+                </div>
+                <div class="appt-right">
+                  <span [class]="getStatusClass(appt.status)">{{ appt.status }}</span>
+                  @if (appt.status === 'pending' || appt.status === 'confirmed') {
+                    <button class="btn btn-outline-danger btn-sm mt-3" (click)="confirmCancel(appt.id)">
+                      <i class="fas fa-times"></i> Cancel
+                    </button>
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    }
+  </div>
+</div>
+
+<app-confirm-dialog
+  [visible]="showConfirm"
+  title="Cancel Appointment"
+  message="Are you sure you want to cancel this appointment? This cannot be undone."
+  confirmText="Yes, Cancel"
+  (confirmed)="doCancel()"
+  (cancelled)="showConfirm = false">
+</app-confirm-dialog>

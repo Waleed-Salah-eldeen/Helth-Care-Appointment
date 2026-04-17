@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["angular:styles/component:css;6efbbb18f5e35237177289a76b242989f05a730a6e29cf87e69f2a9bafc0b887;H:/iti_lecture/Angular/17 - Angular/project/healthcare-app/src/app/app.component.ts"],
+  "sourcesContent": ["\n    .app-shell {\n      min-height: 100vh;\n      display: flex;\n      flex-direction: column;\n    }\n    .main-content {\n      flex: 1;\n    }\n  "],
+  "mappings": ";AACI,CAAC;AACC,cAAY;AACZ,WAAS;AACT,kBAAgB;AAClB;AACA,CAAC;AACC,QAAM;AACR;",
+  "names": []
+}

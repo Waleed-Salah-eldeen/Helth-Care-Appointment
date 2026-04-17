@@ -1,0 +1,149 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Admin User",
+      "email": "admin@health.com",
+      "password": "admin123",
+      "phone": "01000000000",
+      "role": "admin",
+      "createdAt": "2026-01-01"
+    },
+    {
+      "id": "4",
+      "name": "Mohamed Ali",
+      "email": "mohamed@patient.com",
+      "password": "patient123",
+      "phone": "01033333333",
+      "role": "patient",
+      "createdAt": "2026-03-01"
+    },
+    {
+      "id": "5",
+      "name": "Fatma Ibrahim",
+      "email": "fatma@patient.com",
+      "password": "patient123",
+      "phone": "01044444444",
+      "role": "patient",
+      "createdAt": "2026-03-10"
+    },
+    {
+      "name": "waleed Salah",
+      "email": "w@gmail.com",
+      "password": "asdfgh",
+      "phone": "1",
+      "specialization": "General Medicine",
+      "experience": 11,
+      "bio": "very good doctor",
+      "role": "doctor",
+      "rating": 0,
+      "reviewCount": 0,
+      "availableSlots": [
+        {
+          "day": "Sunday",
+          "startTime": "09:00",
+          "endTime": "09:30",
+          "isBooked": false
+        },
+        {
+          "day": "Monday",
+          "startTime": "09:00",
+          "endTime": "09:30",
+          "isBooked": true
+        },
+        {
+          "day": "Friday",
+          "startTime": "09:00",
+          "endTime": "09:30",
+          "isBooked": false
+        }
+      ],
+      "createdAt": "2026-04-12",
+      "id": "S-u3kAh"
+    },
+    {
+      "name": "Hatem Mostafa",
+      "email": "h@g.com",
+      "password": "asdfgh",
+      "phone": "000",
+      "specialization": "General Medicine",
+      "experience": 10,
+      "bio": "very good doctor ",
+      "role": "doctor",
+      "rating": 0,
+      "reviewCount": 0,
+      "availableSlots": [],
+      "createdAt": "2026-04-13",
+      "id": "AjTxSbS"
+    },
+    {
+      "name": "ahmed hassan",
+      "email": "ahmed@health.com",
+      "password": "doctor123",
+      "phone": "01001353216",
+      "specialization": "Psychiatry",
+      "experience": 6,
+      "bio": " from ain shams ",
+      "role": "doctor",
+      "rating": 0,
+      "reviewCount": 0,
+      "availableSlots": [],
+      "createdAt": "2026-04-13",
+      "id": "wfN3N5q"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "1",
+      "patientId": "4",
+      "doctorId": "2",
+      "date": "2026-04-10",
+      "timeSlot": "09:00 - 09:30",
+      "status": "confirmed",
+      "notes": "Regular checkup",
+      "createdAt": "2026-03-25"
+    },
+    {
+      "patientId": "4",
+      "doctorId": "S-u3kAh",
+      "date": "2026-04-12",
+      "timeSlot": "09:00 - 09:30",
+      "notes": "very ill",
+      "status": "completed",
+      "createdAt": "2026-04-12",
+      "id": "IhU5rQR",
+      "patientName": "Mohamed Ali",
+      "patientPhone": "01033333333"
+    }
+  ],
+  "prescriptions": [
+    {
+      "id": "1",
+      "appointmentId": "1",
+      "patientId": "4",
+      "doctorId": "2",
+      "medications": [
+        {
+          "name": "Aspirin",
+          "dosage": "100mg",
+          "frequency": "Once daily",
+          "duration": "30 days"
+        }
+      ],
+      "diagnosis": "Mild hypertension",
+      "notes": "Monitor blood pressure weekly",
+      "createdAt": "2026-04-10"
+    }
+  ],
+  "medicalRecords": [
+    {
+      "id": "1",
+      "patientId": "4",
+      "doctorId": "2",
+      "appointmentId": "1",
+      "diagnosis": "Mild hypertension",
+      "notes": "Patient advised to reduce salt intake and exercise regularly.",
+      "date": "2026-04-10"
+    }
+  ]
+}

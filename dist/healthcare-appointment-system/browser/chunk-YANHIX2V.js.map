@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/shared/pipes/date-format.pipe.ts"],
+  "sourcesContent": ["import { Pipe, PipeTransform } from '@angular/core';\n\n@Pipe({ name: 'dateFormat', standalone: true })\nexport class DateFormatPipe implements PipeTransform {\n  transform(value: string, format: 'short' | 'long' | 'time' = 'short'): string {\n    if (!value) return '';\n    const date = new Date(value);\n    if (isNaN(date.getTime())) return value;\n\n    const options: Intl.DateTimeFormatOptions =\n      format === 'long'\n        ? { year: 'numeric', month: 'long', day: 'numeric' }\n        : format === 'time'\n        ? { hour: '2-digit', minute: '2-digit' }\n        : { year: 'numeric', month: 'short', day: 'numeric' };\n\n    return date.toLocaleDateString('en-US', options);\n  }\n}\n"],
+  "mappings": ";;;;;;;AAGM,IAAO,kBAAP,MAAO,gBAAc;EACzB,UAAU,OAAe,SAAoC,SAAO;AAClE,QAAI,CAAC;AAAO,aAAO;AACnB,UAAM,OAAO,IAAI,KAAK,KAAK;AAC3B,QAAI,MAAM,KAAK,QAAO,CAAE;AAAG,aAAO;AAElC,UAAM,UACJ,WAAW,SACP,EAAE,MAAM,WAAW,OAAO,QAAQ,KAAK,UAAS,IAChD,WAAW,SACX,EAAE,MAAM,WAAW,QAAQ,UAAS,IACpC,EAAE,MAAM,WAAW,OAAO,SAAS,KAAK,UAAS;AAEvD,WAAO,KAAK,mBAAmB,SAAS,OAAO;EACjD;;;mCAdW,iBAAc;AAAA;gGAAd,iBAAc,MAAA,KAAA,CAAA;AAArB,IAAO,iBAAP;;sEAAO,gBAAc,CAAA;UAD1B;WAAK,EAAE,MAAM,cAAc,YAAY,KAAI,CAAE;;;",
+  "names": []
+}

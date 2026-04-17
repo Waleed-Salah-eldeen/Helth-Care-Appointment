@@ -1,0 +1,104 @@
+<div class="page-wrapper">
+  <div class="container">
+    <div class="page-header">
+      <h1><i class="fas fa-users"></i> Manage Patients</h1>
+      <p>View and manage all registered patients</p>
+    </div>
+
+    
+    <div class="card mb-4">
+      <div class="card-body" style="padding:14px 20px">
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" class="form-control" [(ngModel)]="searchText" placeholder="Search by name, email or phone...">
+        </div>
+      </div>
+    </div>
+
+   
+    @if (selectedPatient) {
+      <div class="modal-backdrop" (click)="selectedPatient = null">
+        <div class="modal-box" (click)="$event.stopPropagation()">
+          <div class="modal-header">
+            <div class="modal-patient-header">
+              <div class="patient-avatar-lg"><i class="fas fa-user-circle"></i></div>
+              <div>
+                <h2>{{ selectedPatient.name }}</h2>
+                <p class="text-muted">{{ selectedPatient.email }}</p>
+              </div>
+            </div>
+            <button class="btn btn-secondary btn-sm" (click)="selectedPatient = null">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div class="detail-row"><span>Phone:</span><strong>{{ selectedPatient.phone }}</strong></div>
+            <div class="detail-row"><span>Joined:</span><strong>{{ selectedPatient.createdAt | dateFormat:'long' }}</strong></div>
+            <div class="detail-row"><span>Total Appointments:</span><strong>{{ patientAppointments.length }}</strong></div>
+
+            @if (patientAppointments.length > 0) {
+              <h4 class="modal-section-title mt-4">Appointment History</h4>
+              @for (appt of patientAppointments; track appt.id) {
+                <div class="appt-item">
+                  <span class="text-muted fs-sm">{{ appt.date | dateFormat }} · {{ appt.timeSlot }}</span>
+                  <span class="badge badge-{{ appt.status }}">{{ appt.status }}</span>
+                </div>
+              }
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (loading) {
+      <app-loading-spinner message="Loading patients..."></app-loading-spinner>
+    } @else {
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Phone</th>
+              <th>Joined</th>
+              <th>Appointments</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (patient of patients | search:searchText:['name','email','phone']; track patient.id) {
+              <tr>
+                <td>
+                  <div class="patient-cell">
+                    <div class="patient-icon"><i class="fas fa-user"></i></div>
+                    <div>
+                      <strong>{{ patient.name }}</strong>
+                      <p class="text-muted fs-xs">{{ patient.email }}</p>
+                    </div>
+                  </div>
+                </td>
+                <td>{{ patient.phone }}</td>
+                <td>{{ patient.createdAt | dateFormat }}</td>
+                <td>
+                  <span class="appt-count">{{ getAppointmentCount(patient.id) }}</span>
+                </td>
+                <td>
+                  <button class="btn btn-outline-primary btn-sm" (click)="viewPatient(patient)">
+                    <i class="fas fa-eye"></i> View
+                  </button>
+                </td>
+              </tr>
+            }
+            @if ((patients | search:searchText:['name','email','phone']).length === 0) {
+              <tr><td colspan="5">
+                <div class="empty-state">
+                  <div class="empty-icon"><i class="fas fa-users"></i></div>
+                  <h3>No patients found</h3>
+                </div>
+              </td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

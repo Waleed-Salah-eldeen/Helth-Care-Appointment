@@ -1,0 +1,78 @@
+<nav class="navbar">
+  <div class="nav-container">
+    
+    <a routerLink="/" class="nav-brand" (click)="closeMenu()">
+      <div class="brand-icon"><i class="fas fa-heartbeat"></i></div>
+      <span class="brand-text">HealthCare</span>
+    </a>
+
+    
+    <div class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" class="nav-link">Home</a>
+      <a routerLink="/doctors" routerLinkActive="active" class="nav-link">Doctors</a>
+
+      @if (isLoggedIn) {
+        <a [routerLink]="getDashboardRoute()" routerLinkActive="active" class="nav-link">Dashboard</a>
+      }
+    </div>
+
+    
+    <div class="nav-actions">
+      @if (!isLoggedIn) {
+        <a routerLink="/login" class="btn btn-outline-primary btn-sm">Login</a>
+        <a routerLink="/register" class="btn btn-primary btn-sm">Register</a>
+      } @else {
+        <div class="user-menu">
+          <div class="user-avatar">
+            <i class="fas fa-user-circle"></i>
+          </div>
+          <div class="user-info">
+            <span class="user-name">{{ currentUser?.name }}</span>
+            <span class="user-role badge" [ngClass]="{
+              'badge-doctor': role === 'doctor',
+              'badge-patient': role === 'patient',
+              'badge-admin': role === 'admin'
+            }">{{ role }}</span>
+          </div>
+          <button class="btn btn-sm btn-outline-danger" (click)="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+      }
+
+     
+      <button class="hamburger" (click)="toggleMenu()" [class.open]="menuOpen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+ 
+  @if (menuOpen) {
+    <div class="mobile-menu">
+      <a routerLink="/" (click)="closeMenu()" class="mobile-link">
+        <i class="fas fa-home"></i> Home
+      </a>
+      <a routerLink="/doctors" (click)="closeMenu()" class="mobile-link">
+        <i class="fas fa-user-md"></i> Doctors
+      </a>
+      @if (isLoggedIn) {
+        <a [routerLink]="getDashboardRoute()" (click)="closeMenu()" class="mobile-link">
+          <i class="fas fa-tachometer-alt"></i> Dashboard
+        </a>
+        <div class="mobile-divider"></div>
+        <div class="mobile-user">
+          <strong>{{ currentUser?.name }}</strong>
+          <span class="text-muted fs-sm">{{ currentUser?.email }}</span>
+        </div>
+        <button class="btn btn-outline-danger btn-sm btn-block" (click)="logout()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      } @else {
+        <div class="mobile-divider"></div>
+        <a routerLink="/login" (click)="closeMenu()" class="btn btn-outline-primary btn-block">Login</a>
+        <a routerLink="/register" (click)="closeMenu()" class="btn btn-primary btn-block mt-2">Register</a>
+      }
+    </div>
+  }
+</nav>

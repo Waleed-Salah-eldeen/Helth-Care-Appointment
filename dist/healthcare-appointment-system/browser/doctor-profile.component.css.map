@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/features/doctor/profile/doctor-profile.component.scss"],
+  "sourcesContent": [".section-title {\n  font-size: 1rem; font-weight: 600; color: var(--text-dark);\n  display: flex; align-items: center; gap: 8px; margin: 0;\n  i { color: var(--primary-dark); }\n}\n\n.slot-row {\n  display: flex; align-items: center; gap: 10px;\n  padding: 10px; background: var(--bg); border-radius: var(--radius);\n  margin-bottom: 10px; flex-wrap: wrap;\n\n  select, input[type=\"time\"] { flex: 1; min-width: 120px; }\n}\n\n.slot-sep {\n  font-size: 0.82rem; color: var(--text-muted); white-space: nowrap;\n}\n\n.slot-booked {\n  display: flex; align-items: center; gap: 6px;\n  input[type=\"checkbox\"] { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }\n  label { cursor: pointer; color: var(--text-light); }\n}\n\n.form-actions {\n  display: flex; justify-content: flex-end;\n}\n"],
+  "mappings": ";AAAA,CAAA;AACE,aAAA;AAAiB,eAAA;AAAkB,SAAA,IAAA;AACnC,WAAA;AAAe,eAAA;AAAqB,OAAA;AAAU,UAAA;;AAC9C,CAHF,cAGE;AAAI,SAAA,IAAA;;AAGN,CAAA;AACE,WAAA;AAAe,eAAA;AAAqB,OAAA;AACpC,WAAA;AAAe,cAAA,IAAA;AAAuB,iBAAA,IAAA;AACtC,iBAAA;AAAqB,aAAA;;AAErB,CALF,SAKE;AAAA,CALF,SAKE,KAAA,CAAA;AAA6B,QAAA;AAAS,aAAA;;AAGxC,CAAA;AACE,aAAA;AAAoB,SAAA,IAAA;AAA0B,eAAA;;AAGhD,CAAA;AACE,WAAA;AAAe,eAAA;AAAqB,OAAA;;AACpC,CAFF,YAEE,KAAA,CAAA;AAAyB,SAAA;AAAa,UAAA;AAAc,gBAAA,IAAA;AAA8B,UAAA;;AAClF,CAHF,YAGE;AAAQ,UAAA;AAAiB,SAAA,IAAA;;AAG3B,CAAA;AACE,WAAA;AAAe,mBAAA;;",
+  "names": []
+}

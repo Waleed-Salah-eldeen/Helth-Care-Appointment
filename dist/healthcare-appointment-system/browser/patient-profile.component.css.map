@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/features/patient/profile/patient-profile.component.scss"],
+  "sourcesContent": [".profile-avatar-section {\n  display: flex;\n  align-items: center;\n  gap: 20px;\n}\n\n.profile-avatar {\n  font-size: 4rem;\n  color: var(--primary);\n  line-height: 1;\n}\n\n.profile-name {\n  font-size: 1.3rem;\n  font-weight: 700;\n  color: var(--text-dark);\n  margin-bottom: 4px;\n}\n\n.form-actions {\n  display: flex;\n  justify-content: flex-end;\n  gap: 12px;\n  margin-top: 8px;\n}\n"],
+  "mappings": ";AAAA,CAAA;AACE,WAAA;AACA,eAAA;AACA,OAAA;;AAGF,CAAA;AACE,aAAA;AACA,SAAA,IAAA;AACA,eAAA;;AAGF,CAAA;AACE,aAAA;AACA,eAAA;AACA,SAAA,IAAA;AACA,iBAAA;;AAGF,CAAA;AACE,WAAA;AACA,mBAAA;AACA,OAAA;AACA,cAAA;;",
+  "names": []
+}

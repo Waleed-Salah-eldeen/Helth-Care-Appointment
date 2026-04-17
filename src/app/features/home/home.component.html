@@ -1,0 +1,154 @@
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-shield-heart"></i> Trusted Healthcare</div>
+    <h1 class="hero-title">Your Health, Our <span class="highlight">Priority</span></h1>
+    <p class="hero-subtitle">Book appointments with top doctors, manage your health records, and take control of your wellbeing — all in one place.</p>
+    <div class="hero-actions">
+      <a [routerLink]="getDashboardRoute()" class="btn btn-primary btn-lg">
+        <i class="fas fa-calendar-plus"></i>
+        {{ isLoggedIn ? 'Go to Dashboard' : 'Book Appointment' }}
+      </a>
+      <a routerLink="/doctors" class="btn btn-lg" style="background:#fff; color: var(--primary-dark); border-color: var(--primary-mid);">
+        <i class="fas fa-search"></i> Browse Doctors
+      </a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><i class="fas fa-check-circle"></i> Free Registration</div>
+      <div class="trust-item"><i class="fas fa-check-circle"></i> Verified Doctors</div>
+      <div class="trust-item"><i class="fas fa-check-circle"></i> Secure & Private</div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-card">
+      <div class="hero-card-icon"><i class="fas fa-heartbeat"></i></div>
+      <p class="hero-card-label">Health Monitoring</p>
+      <p class="hero-card-value" style="color: var(--primary);">Active</p>
+    </div>
+    <div class="floating-badge badge1">
+      <i class="fas fa-user-md"></i> 50+ Doctors Online
+    </div>
+    <div class="floating-badge badge2">
+      <i class="fas fa-star" style="color:#f39c12"></i> 4.9 Rating
+    </div>
+  </div>
+</section>
+
+
+<section class="section-stats">
+  <div class="container">
+    <div class="stats-row">
+      @for (stat of stats; track stat.label) {
+        <div class="stat-item">
+          <div class="stat-icon-wrap"><i [class]="stat.icon"></i></div>
+          <div class="stat-value">{{ stat.value }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+
+<section class="section-specialties">
+  <div class="container">
+    <div class="section-header">
+      <h2>Browse by <span class="highlight">Specialty</span></h2>
+      <p>Find the right specialist for your health needs</p>
+    </div>
+    <div class="specialties-grid">
+      @for (spec of specialties; track spec.name) {
+        <a routerLink="/doctors" [queryParams]="{specialization: spec.name}" class="specialty-card">
+          <div class="specialty-icon" [style.background]="spec.color">
+            <i [class]="spec.icon"></i>
+          </div>
+          <span>{{ spec.name }}</span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+
+<section class="section-doctors">
+  <div class="container">
+    <div class="section-header">
+      <h2>Our <span class="highlight">Top Doctors</span></h2>
+      <p>Meet our highly experienced medical professionals</p>
+    </div>
+    <div class="doctors-grid">
+      @for (doctor of featuredDoctors; track doctor.id) {
+        <div class="doctor-card">
+          <div class="doctor-avatar">
+            <i class="fas fa-user-md"></i>
+          </div>
+          <h3 class="doctor-name">{{ doctor.name }}</h3>
+          <p class="doctor-spec">{{ doctor.specialization }}</p>
+          <div class="doctor-rating">
+            @for (star of getStars(doctor.rating); track $index) {
+              <i [class]="star" class="star-icon"></i>
+            }
+            <span class="rating-text">{{ doctor.rating }} ({{ doctor.reviewCount }})</span>
+          </div>
+          <div class="doctor-meta">
+            <span><i class="fas fa-briefcase"></i> {{ doctor.experience }} yrs exp</span>
+          </div>
+          <a [routerLink]="['/doctors', doctor.id]" class="btn btn-outline-primary btn-sm btn-block mt-3">
+            View Profile
+          </a>
+        </div>
+      }
+    </div>
+    <div class="text-center mt-6">
+      <a routerLink="/doctors" class="btn btn-primary">
+        <i class="fas fa-th"></i> View All Doctors
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<section class="section-how">
+  <div class="container">
+    <div class="section-header">
+      <h2>How It <span class="highlight">Works</span></h2>
+      <p>Book your appointment in 3 simple steps</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon"><i class="fas fa-user-plus"></i></div>
+        <h3>Create Account</h3>
+        <p>Sign up as a patient to access all features and manage your health profile.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon"><i class="fas fa-search"></i></div>
+        <h3>Find a Doctor</h3>
+        <p>Search and filter doctors by specialization, availability, and ratings.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon"><i class="fas fa-calendar-check"></i></div>
+        <h3>Book Appointment</h3>
+        <p>Choose your preferred date and time slot and confirm your booking.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+@if (!isLoggedIn) {
+  <section class="section-cta">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Ready to take care of your health?</h2>
+        <p>Join thousands of patients who trust HealthCare for their medical needs.</p>
+        <div class="cta-actions">
+          <a routerLink="/register" class="btn btn-primary btn-lg">Get Started Free</a>
+          <a routerLink="/login" class="btn btn-lg" style="background:rgba(255,255,255,0.15); color:#fff; border-color:rgba(255,255,255,0.4);">Login</a>
+        </div>
+      </div>
+    </div>
+  </section>
+}

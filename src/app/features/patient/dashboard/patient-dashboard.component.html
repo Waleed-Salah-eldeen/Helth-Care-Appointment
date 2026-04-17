@@ -1,0 +1,97 @@
+<div class="page-wrapper">
+  <div class="container">
+    
+    <div class="dashboard-header">
+      <div>
+        <h1>Hello, {{ user.name }} 👋</h1>
+        <p>Welcome to your health dashboard</p>
+      </div>
+      <a routerLink="/doctors" class="btn btn-primary">
+        <i class="fas fa-calendar-plus"></i> Book Appointment
+      </a>
+    </div>
+
+    @if (loading) { <app-loading-spinner></app-loading-spinner> }
+
+    @if (!loading) {
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#dbeafe; color:#1d4ed8"><i class="fas fa-calendar-alt"></i></div>
+          <div class="stat-info"><div class="stat-value">{{ stats.total }}</div><div class="stat-label">Total Appointments</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#d1fae5; color:#065f46"><i class="fas fa-clock"></i></div>
+          <div class="stat-info"><div class="stat-value">{{ stats.upcoming }}</div><div class="stat-label">Upcoming</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#ede9fe; color:#6d28d9"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-info"><div class="stat-value">{{ stats.completed }}</div><div class="stat-label">Completed</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:#fee2e2; color:#991b1b"><i class="fas fa-times-circle"></i></div>
+          <div class="stat-info"><div class="stat-value">{{ stats.cancelled }}</div><div class="stat-label">Cancelled</div></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+       
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fas fa-calendar-check" style="color:var(--primary)"></i> Upcoming Appointments</h3>
+            <a routerLink="/patient/appointments" class="btn btn-outline-primary btn-sm">View All</a>
+          </div>
+          <div class="card-body" style="padding: 0">
+            @if (upcoming.length === 0) {
+              <div class="empty-state" style="padding: 30px">
+                <div class="empty-icon"><i class="fas fa-calendar"></i></div>
+                <h3>No upcoming appointments</h3>
+                <a routerLink="/doctors" class="btn btn-primary btn-sm mt-3">Book Now</a>
+              </div>
+            }
+            @for (appt of upcoming; track appt.id) {
+              <div class="appt-item">
+                <div class="appt-icon"><i class="fas fa-user-md"></i></div>
+                <div class="appt-info">
+                  <strong>{{ appt.doctorName }}</strong>
+                  <span class="text-muted fs-sm">{{ appt.doctorSpec }}</span>
+                  <span class="fs-sm"><i class="fas fa-calendar" style="color:var(--primary)"></i> {{ appt.date | dateFormat }}</span>
+                  <span class="fs-sm"><i class="fas fa-clock" style="color:var(--primary)"></i> {{ appt.timeSlot }}</span>
+                </div>
+                <span class="badge" [ngClass]="{
+                  'badge-pending': appt.status === 'pending',
+                  'badge-confirmed': appt.status === 'confirmed'
+                }">{{ appt.status }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+       
+        <div class="card">
+          <div class="card-header"><h3><i class="fas fa-th" style="color:var(--primary)"></i> Quick Access</h3></div>
+          <div class="card-body">
+            <div class="quick-links">
+              <a routerLink="/doctors" class="quick-link">
+                <div class="ql-icon" style="background:#dbeafe; color:#1d4ed8"><i class="fas fa-search"></i></div>
+                <span>Find Doctors</span>
+              </a>
+              <a routerLink="/patient/appointments" class="quick-link">
+                <div class="ql-icon" style="background:#d1fae5; color:#065f46"><i class="fas fa-calendar-alt"></i></div>
+                <span>My Appointments</span>
+              </a>
+              <a routerLink="/patient/records" class="quick-link">
+                <div class="ql-icon" style="background:#ede9fe; color:#6d28d9"><i class="fas fa-file-medical"></i></div>
+                <span>Medical Records</span>
+              </a>
+              <a routerLink="/patient/profile" class="quick-link">
+                <div class="ql-icon" style="background:#fef3c7; color:#92400e"><i class="fas fa-user-edit"></i></div>
+                <span>My Profile</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/features/admin/manage-appointments/manage-appointments.component.scss"],
+  "sourcesContent": [".filters-row {\n  display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap;\n}\n.filter-group { flex: 1; min-width: 150px; }\n\n.results-info { font-size: 0.875rem; color: var(--text-light); }\n\n.name-cell {\n  display: flex; align-items: center; gap: 8px;\n  font-size: 0.875rem;\n}\n.name-icon {\n  width: 28px; height: 28px; border-radius: 50%;\n  display: flex; align-items: center; justify-content: center;\n  font-size: 0.75rem; flex-shrink: 0;\n  &.patient { background: var(--primary-light); color: var(--primary-dark); }\n  &.doctor  { background: #ede9fe; color: #6d28d9; }\n}\n.time-chip {\n  display: inline-flex; align-items: center; gap: 4px;\n  background: var(--bg-alt); padding: 3px 8px;\n  border-radius: var(--radius-sm); font-size: 0.78rem; font-weight: 500;\n  i { color: var(--primary); }\n}\n"],
+  "mappings": ";AAAA,CAAA;AACE,WAAA;AAAe,OAAA;AAAW,eAAA;AAAuB,aAAA;;AAEnD,CAAA;AAAgB,QAAA;AAAS,aAAA;;AAEzB,CAAA;AAAgB,aAAA;AAAqB,SAAA,IAAA;;AAErC,CAAA;AACE,WAAA;AAAe,eAAA;AAAqB,OAAA;AACpC,aAAA;;AAEF,CAAA;AACE,SAAA;AAAa,UAAA;AAAc,iBAAA;AAC3B,WAAA;AAAe,eAAA;AAAqB,mBAAA;AACpC,aAAA;AAAoB,eAAA;;AACpB,CAJF,SAIE,CAAA;AAAY,cAAA,IAAA;AAAkC,SAAA,IAAA;;AAC9C,CALF,SAKE,CAAA;AAAY,cAAA;AAAqB,SAAA;;AAEnC,CAAA;AACE,WAAA;AAAsB,eAAA;AAAqB,OAAA;AAC3C,cAAA,IAAA;AAA2B,WAAA,IAAA;AAC3B,iBAAA,IAAA;AAAiC,aAAA;AAAoB,eAAA;;AACrD,CAJF,UAIE;AAAI,SAAA,IAAA;;",
+  "names": []
+}
