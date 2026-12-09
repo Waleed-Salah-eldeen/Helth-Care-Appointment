@@ -4,9 +4,9 @@ A full-featured Angular 20 application for managing healthcare appointments, med
 
 ---
 
-## 📋 Project Description
+## 📋 Project Description:
 
-This system allows:
+This system allows::
 - **Patients** to browse doctors, book appointments, view medical records and prescriptions
 - **Doctors** to manage their schedule, accept/reject appointments, write prescriptions
 - **Admins** to manage the entire platform with a statistics dashboard
